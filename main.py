@@ -13,11 +13,12 @@ def solve(n):
     total = 0
     while d % 2 == 0:
         d >>= 1
-        total += 1
+        total = total + 1
     if all(pow(input, d, n) in(1, n-1) or any(pow(input, d<<start, n) == n-1 for start in range(total)) for input in range(2, 38)):
         return [n]
     for name in range(1, 100):
-        key = list = 2
+        key = 2
+        list = 2
         line = 1
         while line == 1:
             key = (key * key + name)%n
