@@ -41,5 +41,4 @@ c = []
 for x in s:
     t = solve(x)
     c += [str(math.prod(sum(value ** start for start in range(t.count(value) + 1)) for value in set(t)))]
-i = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-open(i + '/' + a[:-2] + 'out', 'w').write('\n'.join(c))
+open(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output') + '/' + a[:-2] + 'out', 'w').write('\n'.join(c))
