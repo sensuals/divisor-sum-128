@@ -7,7 +7,7 @@ def solve(n):
     if n < 2:
         return []
     for value in range(2, 38):
-        if n%value == 0:
+        if n % value == 0:
          return [value] + solve(n//value)
     d = n - 1
     total = 0
