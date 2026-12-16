@@ -9,10 +9,10 @@ def solve(n):
     for value in range(2, 38):
         if n%value == 0:
          return [value] + solve(n//value)
-    d= n-1
+    d = n - 1
     total = 0
-    while d%2== 0:
-        d>>= 1
+    while d % 2 == 0:
+        d >>= 1
         total += 1
     if all(pow(input, d, n) in(1, n-1) or any(pow(input, d<<start, n) == n-1 for start in range(total)) for input in range(2, 38)):
         return [n]
@@ -24,7 +24,7 @@ def solve(n):
             list = (list * list + name)%n
             list = (list * list + name)%n
             line = math.gcd(key - list, n)
-        if line <n:
+        if line < n:
             return solve(line) + solve(n//line)
 next = os.listdir(os.environ.get('MAKEFUN_INPUT_DIR', '/input'))[0]
 on = map(int, open(os.environ.get('MAKEFUN_INPUT_DIR', '/input') + '/' + next).read().split()[1:])
